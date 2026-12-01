@@ -301,6 +301,12 @@ main{ position:relative; }
 .timeline-rail{
   position:absolute; left:-24px; top:0; bottom:0; width:2px; background:var(--line);
 }
+/* start cap: a small ring so the rail begins cleanly under the stats strip */
+.timeline-rail::before{
+  content:""; position:absolute; left:50%; top:0; width:14px; height:14px; box-sizing:border-box;
+  transform:translateX(-50%); border-radius:50%;
+  background:var(--surface); border:2px solid var(--accent);
+}
 @media (max-width:640px){ .timeline-rail{ display:none; } }
 
 .role{
@@ -319,10 +325,10 @@ main{ position:relative; }
   position:relative;
 }
 .role-dates::before{
-  content:""; position:absolute; left:-52px; top:9px; width:11px; height:11px; border-radius:50%;
+  content:""; position:absolute; left:-32px; top:9px; width:11px; height:11px; border-radius:50%;
   background:var(--surface); border:3px solid var(--accent);
 }
-@media (max-width:1180px){ .role-dates::before{ left:-52px; } }
+@media (max-width:1180px){ .role-dates::before{ left:-32px; } }
 @media (max-width:640px){ .role-dates::before{ display:none; } }
 
 .role-titles h2{
